@@ -19,7 +19,8 @@ namespace BedBrigade.Tests.Integration
     [TestFixture]
     public class ImportFromPolarisBedBrigadeOrg
     {
-        private const string FilePath = @"C:\Users\gfinz\Downloads\Bed requests transfer to GC 11_30_26.xlsx";
+        private const string Reference = "Polaris Import 2026-12-05";
+        private const string FilePath = @"C:\Users\gfinz\Documents\BedBrigade\_NationalWebsite\Imports\12_5_26 transfer to BB GC.xlsx";
         private const string ConnectionString =
             "server=localhost\\sqlexpress;database=bedbrigade;trusted_connection=SSPI;Encrypt=False";
         private NameParserLogic _nameParser = LibraryFactory.NameParser;
@@ -59,7 +60,7 @@ namespace BedBrigade.Tests.Integration
                 request.LocationId = Defaults.GroveCityLocationId;
                 request.Group = "GC";
                 request.GenderAge = "Please ask";
-                request.Reference = "Polaris Import 2026-11-30";
+                request.Reference = Reference;
                 request.BedType = "Single Bed";
                 request.PrimaryLanguage = "English"; 
                 request.SpeakEnglish = "Yes";
@@ -103,8 +104,8 @@ namespace BedBrigade.Tests.Integration
                 request.Street = addressParts[0].Trim();
             }
 
-            request.Street = _standardizationLogic.StandardizeStreetAddress(request.Street);
-
+            request.Street = AddressHelper.FormatStreet(request.Street);
+            
             var result = _addressParser.GetInfoForZipCode(request.PostalCode);
             request.Longitude = result.Longitude;
             request.Latitude = result.Latitude;
