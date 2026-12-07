@@ -36,7 +36,7 @@ namespace BedBrigade.Tests.Integration
         private AddressParser _addressParser = LibraryFactory.AddressParser;
         private StandardizationLogic _standardizationLogic = LibraryFactory.StandardizationLogic;
 
-        [Test]
+        [Test, Ignore("Run manually")]
         public async Task Import()
         {
             DataContext context = CreateDbContext(ConnectionString);
