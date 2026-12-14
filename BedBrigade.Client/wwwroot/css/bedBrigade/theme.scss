@@ -924,6 +924,12 @@ span.field-validation-error {
 
 /*NEWS*/
 
+/* Keep images in News and Story articles within the available screen width. */
+.blog-container img {
+    height: auto;
+    max-width: 100%;
+}
+
 .blog-author span {
     color: #0e9241;
     font-family: 'Function';
